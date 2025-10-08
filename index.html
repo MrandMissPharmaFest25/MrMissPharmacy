@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smile Cam – Mr & Miss Pharmacy 2025</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="global-bg"></div>
+
+  <!-- Screen 1: Landing -->
+  <div id="screen1" class="screen active">
+    <div class="content-card">
+      <h1>Mr and Miss Pharmacy and Talent Show Festival 2025</h1>
+      <p class="instructions">Record or upload a short video (max 15 sec)!</p>
+      <button class="btn primary" id="btn-record-video">Record Video</button>
+      <button class="btn secondary" id="btn-upload-video">Upload Video</button>
+    </div>
+  </div>
+
+  <!-- Screen 2: Nickname Form -->
+  <div id="nickname-modal" class="modal hidden">
+    <div class="modal-content bounce-in">
+      <div class="emoji-pulse">🥺</div>
+      <h2>Would love to know your Nickname.. Please🥺</h2>
+      <form id="nickname-form">
+        <input type="text" name="nickname" id="nickname-input" placeholder="e.g., SmileySam 💫" required autocomplete="off" maxlength="20">
+        <button type="submit" class="btn primary">Let’s Smile! 😁</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Screen 3: Trim Video -->
+  <div id="screen3-trim" class="screen hidden">
+    <div class="content-card">
+      <h2>Trim Your Video (Max 15s)</h2>
+      <video id="trimVideo" controls></video>
+      <div class="trim-controls">
+        <input type="range" id="trimStart" min="0" step="0.1" value="0">
+        <input type="range" id="trimEnd" min="0" step="0.1" value="5">
+        <div class="time-display">
+          <span id="startTime">0.0s</span>
+          <span> → </span>
+          <span id="endTime">5.0s</span>
+          <span id="duration"> (5.0s)</span>
+        </div>
+      </div>
+      <button class="btn primary" id="btn-confirm-trim">Confirm Selection</button>
+      <button class="btn outline" onclick="goBackToUpload()">Back</button>
+    </div>
+  </div>
+
+  <!-- Screen 4: Fit Video in Frame -->
+  <div id="screen4-fit" class="screen hidden">
+    <div class="content-card">
+      <h2>Fit Your Video 😁</h2>
+      <p>Drag • Zoom • Rotate to fit in frame</p>
+      <canvas id="fitCanvas" width="1000" height="1000"></canvas>
+      <div class="editor-controls">
+        <button class="btn small" id="btn-rotate">.Rotate.</button>
+        <input type="range" id="zoomSlider" min="0.3" max="3" step="0.1" value="1">
+      </div>
+      <button class="btn primary" id="btn-proceed-render">Proceed to Render</button>
+      <button class="btn outline" onclick="goBackToTrim()">Back</button>
+    </div>
+  </div>
+
+  <!-- Screen 5: Processing -->
+  <div id="screen5-processing" class="screen hidden">
+    <div class="content-card">
+      <div class="spinner"></div>
+      <p>Rendering your Smile Cam video...<br>This may take 10–30 seconds.</p>
+    </div>
+  </div>
+
+  <!-- Screen 6: Preview & Download -->
+  <div id="screen6-preview" class="screen hidden">
+    <div class="content-card">
+      <h2>Your Smile Cam is Ready! 🎉</h2>
+      <video id="finalVideo" controls width="100%"></video>
+      <button class="btn primary" id="btn-download-video">Download MP4</button>
+      <button class="btn outline" onclick="startOver()">Start Over</button>
+    </div>
+  </div>
+
+  <!-- Screen 7: Thank You -->
+  <div id="screen7-thankyou" class="screen hidden">
+    <div class="confetti" id="confetti"></div>
+    <div class="content-card">
+      <h1>😁</h1>
+      <p class="thank-you-text">
+        See you at the Mr and Miss Pharmacy and Talent Show Festival 2025!<br>
+        🎶🎭 Come with mob friends. 🎟️<br>
+        Remember to secure a ticket!
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
